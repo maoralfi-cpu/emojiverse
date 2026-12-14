@@ -251,3 +251,40 @@ html.safe .card>*{margin:6px 0}
   #menu .card h1.logo .logosvg{height:clamp(32px,11dvh,56px)}
 }
 @media (max-height:700px) and (orientation:portrait){#menu .card>.col:first-of-type>.label{margin-top:3px}}
+
+/* v9.31: בורר האימוג'י בתפריט הראשי – כל 41 האפשרויות גלויות ולחיצות, בלי גלילה הצידה ובלי חיתוך לגובה.
+   רשת של 11 עמודות (אקראי = 2 משבצות): 4 שורות לאורך, 4 שורות לרוחב. הכפתורים קטנים וגדלים עם רוחב המסך.
+   כדי שהתפריט לא ייחתך, המרווחים, הלוגו והכפתורים בתפריט הראשי צומצמו מעט. הלובי (.avgrid) לא השתנה. */
+#menu #avatarPick{display:grid;grid-auto-flow:row;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:none;grid-auto-columns:auto;gap:3px;overflow:visible;flex:0 0 auto;padding:1px;scroll-snap-type:none}
+#menu #avatarPick button.emo{flex:none;min-width:0;width:100%;height:clamp(24px,3.6dvh,32px);max-height:none;aspect-ratio:auto;padding:0;font-size:clamp(14px,min(4.6vw,2.9dvh),22px);line-height:1;overflow:visible;border-width:2px;border-radius:9px}
+#menu #avatarPick button.emo.rnd{grid-column:span 2;width:100%;min-width:0;font-size:clamp(9px,2.6vw,13px);padding-inline:1px}
+/* חיסכון בגובה בתפריט הראשי בלבד */
+#menu .card{gap:clamp(1px,.45dvh,5px)}
+#menu .card h1.logo .logosvg{height:clamp(30px,6dvh,58px)}
+#menu .card>.col:first-of-type>.label{margin-top:clamp(1px,.5dvh,6px)}
+#menu .card .seg button{padding-top:clamp(3px,.8dvh,8px);padding-bottom:clamp(3px,.8dvh,8px)}
+#menu .card .field input{padding-top:clamp(4px,.8dvh,8px);padding-bottom:clamp(4px,.8dvh,8px)}
+#menu #playBtn{padding-top:clamp(6px,1.4dvh,13px);padding-bottom:clamp(6px,1.4dvh,13px)}
+#menu .card>.col:last-of-type{margin-top:clamp(2px,.6dvh,8px);padding-top:clamp(2px,.6dvh,8px)}
+@media (orientation:landscape) and (max-height:560px){
+  #menu #avatarPick{grid-template-columns:repeat(11,minmax(0,1fr));gap:2px}
+  #menu #avatarPick button.emo{height:clamp(18px,5.6dvh,24px);font-size:clamp(11px,3.8dvh,17px);border-radius:7px}
+  #menu .card h1.logo .logosvg{height:clamp(22px,7dvh,36px)}
+  #menu .card h1.logo+.sub{display:none}
+}
+/* v9.31: מסכים נמוכים – עוד חיסכון בגובה בתפריט הראשי */
+@media (max-height:700px) and (orientation:portrait){
+  #menu .card h1.logo+.sub{display:none}
+  #menu .card h1.logo .logosvg{height:clamp(26px,5.2dvh,36px)}
+  #menu .card{gap:2px;padding-top:6px;padding-bottom:6px}
+  #menu .card>.col:first-of-type{gap:2px}
+  #menu .card .seg button{padding-top:3px;padding-bottom:3px}
+  #menu #avatarPick button.emo{height:24px}
+}
+@media (orientation:landscape) and (max-height:380px){
+  #menu #avatarPick button.emo{height:18px;font-size:11px}
+  #menu .card{gap:1px;padding-top:4px;padding-bottom:4px}
+  #menu .card .label{margin-top:0}
+  #menu .card .seg button{padding-top:2px;padding-bottom:2px}
+  #menu .card h1.logo .logosvg{height:20px}
+}

@@ -57,7 +57,7 @@
 
   function angDiff(a, b) { var d = (a - b) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; }
   Game.angDiff = angDiff;
-  var ICE_TURN = 0.55, ICE_GRIP = 0.09;   // v9.19: קרח – 55% מקצב הפנייה, כיוון התנועה משיג ~9% מהפער בכל צעד
+  var ICE_TURN = 0.45, ICE_GRIP = 0.04;   // v9.19: קרח – פנייה איטית, כיוון התנועה נגרר אחרי הדמות. v9.31: חלקלק יותר (היה 0.55 / 0.09) – 45% מקצב הפנייה, ~4% מהפער בכל צעד
   Game.ICE_TURN = ICE_TURN; Game.ICE_GRIP = ICE_GRIP;
   function segDist2(px, py, ax, ay, bx, by) {
     var dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0;
