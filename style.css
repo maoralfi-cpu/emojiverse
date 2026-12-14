@@ -225,3 +225,29 @@ html.safe .card>*{margin:6px 0}
 #itemIcon{line-height:1}
 #itemN,#bombN{position:absolute;top:-3px;inset-inline-end:-3px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#bf616a;color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 1px 3px rgba(46,52,64,.3)}
 #itemN.hidden,#bombN.hidden{display:none}
+
+/* v9.30 cook סבב 1: רענון מראה התפריט הראשי בלבד – ריווח, היררכיה ולוגו. בלי שינוי מבנה, חוקים או קוד. */
+/* במחשב הכרטיס לא נמתח לרוחב כל המסך */
+#menu .card{max-width:min(440px,100%)}
+@media (orientation:landscape) and (max-height:560px){#menu .card:not(.small):has(>.col){max-width:min(820px,100%)}}
+/* לוגו: מעט גדול ובולט יותר, סלוגן צמוד ושקט מתחתיו, רווח לפני הטופס */
+#menu .card h1.logo .logosvg{height:clamp(40px,8.4dvh,76px);filter:drop-shadow(0 2px 0 rgba(59,71,96,.10))}
+#menu .card h1.logo+.sub{margin-top:calc(-1 * clamp(1px,.4dvh,4px));font-size:clamp(12px,1.9dvh,15px);color:#737d90}
+#menu .card>.col:first-of-type{margin-top:clamp(2px,.9dvh,10px)}
+/* היררכיה: כל תווית צמודה לפקד שלה, ורווח גדול יותר בין קבוצה לקבוצה */
+#menu .card>.col:first-of-type{gap:clamp(2px,.45dvh,5px)}
+#menu .card>.col:first-of-type>.label{margin-top:clamp(4px,1.05dvh,11px);font-size:clamp(11px,1.85dvh,13.5px);font-weight:700;color:#5d6879;letter-spacing:.1px}
+#menu .card .field{color:#5d6879}
+#menu .card .seg{background:#e9edf3}
+#menu .card .seg button.on{box-shadow:0 2px 6px rgba(94,129,172,.28)}
+/* פעולות: מופרדות מההגדרות בקו עדין; "שחק" הוא הכפתור הראשי, "אונליין" משני, והשאר שקטים */
+#menu .card>.col:last-of-type{margin-top:clamp(4px,1.2dvh,12px);padding-top:clamp(4px,1.1dvh,12px);border-top:1px solid rgba(76,86,106,.12)}
+#menu #playBtn{font-size:clamp(17px,3.2dvh,23px);padding-top:clamp(8px,2dvh,16px);padding-bottom:clamp(8px,2dvh,16px);margin-top:0;box-shadow:0 6px 18px rgba(94,129,172,.38)}
+#menu #onlineBtn{background:#eef4e8;color:#4f6b3a;border:1.5px solid #a3be8c;box-shadow:none;font-size:clamp(14px,2.5dvh,17px)}
+#menu .row button{background:transparent;color:#5d6879;font-weight:600}
+#menu .best{font-size:clamp(11px,1.8dvh,13.5px);color:#7b8496}
+@media (orientation:landscape) and (max-height:560px){
+  #menu .card>.col:last-of-type{margin-top:0;padding-top:0;border-top:0;border-inline-start:1px solid rgba(76,86,106,.12);padding-inline-start:16px}
+  #menu .card h1.logo .logosvg{height:clamp(32px,11dvh,56px)}
+}
+@media (max-height:700px) and (orientation:portrait){#menu .card>.col:first-of-type>.label{margin-top:3px}}
