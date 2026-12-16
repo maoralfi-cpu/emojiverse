@@ -1,5 +1,5 @@
 /* Emojiverse (לשעבר כובש) – Service Worker: שומר את כל הקבצים לעבודה מלאה בלי אינטרנט */
-const VERSION = 'emojiverse-20261216205704';
+const VERSION = 'emojiverse-20261216220321';
 const STAMP = VERSION.split('-').pop();
 const ASSETS = [
   './', './index.html', './style.css', './manifest.webmanifest',
