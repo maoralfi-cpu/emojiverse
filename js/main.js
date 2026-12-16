@@ -724,7 +724,7 @@
         c.save();
         if (paths[id].clip) { c.beginPath(); c.rect(0, 0, N, N); c.clip(); }
         c.fillStyle = fillCss[id]; c.fill(paths[id].fill, 'evenodd');
-        c.lineWidth = id === me.id ? 0.26 : 0.12;           // השטח שלי בולט יותר
+        c.lineWidth = id === me.id ? 0.32 : 0.17;           // השטח שלי בולט יותר  // cook2: קו מתאר ברור יותר
         c.strokeStyle = lineCss[id]; c.stroke(paths[id].stroke); c.restore();
       }
       c.restore();
@@ -799,14 +799,17 @@
       var tb = trailBox(t), bx0 = Math.min(tb[0], hx1) + sx, bx1 = Math.max(tb[2], hx1) + sx, by0 = Math.min(tb[1], hy1) + sy, by1 = Math.max(tb[3], hy1) + sy;
       // עותקים נוספים (±W) רק אם הם נראים – כך השובל נראה משני צדי התפר
       var ox = images(bx0, bx1, vx0 - 1, vx0 + vw + 1), oy = images(by0, by1, vy0 - 1, vy0 + vh + 1);
-      ctx.strokeStyle = trailCss[p.id]; ctx.beginPath();
+      ctx.beginPath();
       for (var a2 = 0; a2 < oy.length; a2++) for (var b3 = 0; b3 < ox.length; b3++) {
         var X = sx + ox[b3], Y = sy + oy[a2];
         ctx.moveTo(t[0] + X, t[1] + Y);
         for (var i = 2; i < tl; i += 2) ctx.lineTo(t[i] + X, t[i + 1] + Y);
         ctx.lineTo(hx0 + X, hy0 + Y); ctx.lineTo(hx1 + X, hy1 + Y);
       }
-      ctx.stroke();
+      // cook2: מתאר כהה דק מתחת לשובל – קריא יותר על רקע בהיר ועל שטחים (שני stroke לאותו נתיב, בלי shadowBlur)
+      ctx.strokeStyle = lineCss[p.id] || trailCss[p.id]; ctx.lineWidth = 1.12; ctx.stroke();
+      ctx.strokeStyle = trailCss[p.id]; ctx.lineWidth = 0.78; ctx.stroke();
+      ctx.lineWidth = 0.8;
     }
     ctx.globalAlpha = 1;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -955,7 +958,12 @@
       var ox2 = ((0.5 - (camX / g.W)) % 1 + 1) % 1 * mw, oy2 = ((0.5 - (camY / g.W)) % 1 + 1) % 1 * mw;
       for (var ty = -1; ty <= 0; ty++) for (var tx = -1; tx <= 0; tx++) mctx.drawImage(mm, ox2 + tx * mw, oy2 + ty * mw, mw, mw);
       var mc = mw / 2;
-      mctx.strokeStyle = 'rgba(46,52,64,.45)'; mctx.lineWidth = 1.2; mctx.beginPath();
+      mctx.beginPath();
+      mctx.moveTo(mc - 6, mc); mctx.lineTo(mc - 2, mc); mctx.moveTo(mc + 2, mc); mctx.lineTo(mc + 6, mc);
+      mctx.moveTo(mc, mc - 6); mctx.lineTo(mc, mc - 2); mctx.moveTo(mc, mc + 2); mctx.lineTo(mc, mc + 6);
+      // cook2: הילה לבנה מתחת לצלב – נראה גם מעל שטח צבעוני
+      mctx.strokeStyle = 'rgba(255,255,255,.9)'; mctx.lineWidth = 3.2; mctx.stroke();
+      mctx.strokeStyle = 'rgba(46,52,64,.8)'; mctx.lineWidth = 1.4; mctx.beginPath();
       mctx.moveTo(mc - 6, mc); mctx.lineTo(mc - 2, mc); mctx.moveTo(mc + 2, mc); mctx.lineTo(mc + 6, mc);
       mctx.moveTo(mc, mc - 6); mctx.lineTo(mc, mc - 2); mctx.moveTo(mc, mc + 2); mctx.lineTo(mc, mc + 6); mctx.stroke();
     }
