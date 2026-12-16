@@ -915,39 +915,49 @@
     $('pct').textContent = g.pct(me).toFixed(1) + '%';
     $('kills').textContent = '⚔️ ' + me.kills;
     updatePackHud();
-    var list;
+    var list, ranked;
     if (livesStart) {
-      // מצב חיים: כל מי שבמשחק, כולל מודחים (מעומעמים בסוף הרשימה)
-      list = g.players.filter(function (p) { return !p.gone; }).sort(function (a, b) {
+      // מצב חיים: כל מי שבמשחק, כולל מודחים (בסוף הדירוג)
+      ranked = g.players.filter(function (p) { return !p.gone; }).sort(function (a, b) {
         var ao = (a.lives || 0) <= 0, bo = (b.lives || 0) <= 0;
         return (ao - bo) || (g.counts[b.id] - g.counts[a.id]);
       });
       updateLivesHud();
     } else {
-      list = g.players.filter(function (p) { return p.alive && !p.gone; }).sort(function (a, b) { return g.counts[b.id] - g.counts[a.id]; }).slice(0, 5);
-      if (me.alive && list.indexOf(me) < 0) list.push(me);
+      ranked = g.players.filter(function (p) { return p.alive && !p.gone; }).sort(function (a, b) { return g.counts[b.id] - g.counts[a.id]; });
     }
-    var key = list.map(function (p) { return p.id + ':' + g.pct(p).toFixed(1) + (livesStart ? ':' + p.lives + (p.alive ? 'a' : 'd') : ''); }).join(',');
+    // v9.33: לוח קומפקטי – 3 המובילים, ואם אני לא ביניהם גם השורה שלי עם הדירוג שלי
+    list = ranked.slice(0, 3);
+    var myRank = ranked.indexOf(me);
+    if (myRank >= 3) list = list.concat([me]);
+    var inGame = g.players.filter(function (p) { return !p.gone; });
+    var total = inGame.length;
+    var left = livesStart ? inGame.filter(function (p) { return (p.lives || 0) > 0; }).length : inGame.filter(function (p) { return p.alive; }).length;
+    var leftTxt = 'נשארו ' + left + '/' + total;
+    var key = leftTxt + '|' + list.map(function (p) { return p.id + ':' + g.pct(p).toFixed(1) + (livesStart ? ':' + p.lives + (p.alive ? 'a' : 'd') : ''); }).join(',');
     if (key !== lastBoardKey || force) {
       lastBoardKey = key;
       // v9: נקודת צבע השטח ליד כל שם (נבנה ב-DOM: ה-CSP חוסם style בתוך HTML)
       var board = $('board'); board.textContent = '';
       list.forEach(function (p) {
         var li = document.createElement('li'); if (p === me) li.className = 'me';
+        var rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = (ranked.indexOf(p) + 1) + '.';
+        li.appendChild(rk);
         var dot = document.createElement('span'); dot.className = 'cdot'; dot.style.background = p.color; dot.style.borderColor = lineCss[p.id] || p.color;
         var em = document.createElement('span'); em.className = 'emo-s'; em.textContent = p.emoji;
         var pc = document.createElement('span'); pc.className = 'p'; pc.textContent = g.pct(p).toFixed(1) + '%';
         li.appendChild(dot); li.appendChild(em); li.appendChild(document.createTextNode(p.name)); li.appendChild(pc);
         if (livesStart) {
           var out = (p.lives || 0) <= 0;
-          var lv = document.createElement('span'); lv.className = 'lv'; lv.textContent = out ? '💀' : '❤️' + p.lives;
-          li.appendChild(lv);
+          if (out) { var lv = document.createElement('span'); lv.className = 'lv'; lv.textContent = '💀'; li.appendChild(lv); }   // v9.33: בלי לבבות בכל שורה
           if (out) { li.classList.add('out'); pc.textContent = ''; }
           else if (!p.alive) li.classList.add('wait');
         }
         li.style.borderInlineStartColor = lineCss[p.id] || p.color;
         board.appendChild(li);
       });
+      var rest = document.createElement('li'); rest.className = 'rest'; rest.textContent = leftTxt;
+      board.appendChild(rest);
     }
     if (S.mini) {
       if (mmDirty) { mmCtx.putImageData(mmImg, 0, 0); mmDirty = false; }

@@ -104,7 +104,7 @@ try:
         check(cli.evaluate('window.__kovesh.me.protMs > performance.now()'), 'לקוח: הבהוב הגנה')
         bot = host.evaluate("window.__kovesh.game.players.find(p=>p.isBot).id")
         host.evaluate("(id)=>{const g=window.__kovesh.game,p=g.players[id-1];p.lives=1;p.invulnUntil=0;g.kill(p,null,'self')}", bot)
-        check(wait(cli, "document.querySelectorAll('#board li.out').length===1", 3000), 'מודח מופיע בלוח (מעומעם)')
+        check(wait(cli, "!!document.querySelector('#board li.rest') && document.querySelector('#board li.rest').textContent==='נשארו 3/4'", 3000), 'v9.33: מודח נספר ב"נשארו 3/4" (הלוח מציג רק 3 מובילים)')
         host.wait_for_timeout(3600)
         check(not host.evaluate("(id)=>window.__kovesh.game.players[id-1].alive", bot), 'מודח לא חוזר')
         check(cli.evaluate("(id)=>!window.__kovesh.game.players[id-1].alive", bot), 'אצל הלקוח – מודח לא חי')
